@@ -1,0 +1,435 @@
+\RequirePackage[l2tabu,orthodox,abort]{nag} % detect obsolete commands
+\documentclass[a4paper,reqno]{amsart}
+
+% Language and typography ----------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\babelhyphenation[british]{pre-sen-ta-tion Rei-de-meis-ter al-go-rithm ho-lo-no-my}
+
+\usepackage{mlmodern} % bolder font, easier to read
+\DeclareFontFamily{OMX}{mlmex}{} % scaling fixes for mlmodern
+\DeclareFontShape{OMX}{mlmex}{m}{n}{<->mlmex10}{} % scaling fixes for mlmodern
+\usepackage[
+    babel,
+    stretch=10,
+    shrink=10,
+    verbose=errors,
+    selected
+]{microtype} % improved spacing, kerning, protrusion
+\usepackage[strict,english=british]{csquotes} % fix quotation marks
+\usepackage{ellipsis} % fix \dots in text mode
+\usepackage{xspace} % fix missing space after newcommands
+
+% Mathematics ----------------------------------------------------------------
+% amsart already loads amsmath and amsthm
+\usepackage{mathtools} % \coloneq
+\usepackage{amssymb} % math fonts
+\usepackage[all,error]{onlyamsmath} % detect obsolete math commands
+
+% Floats, lists, tables, diagrams --------------------------------------------
+\usepackage{float}
+\usepackage[shortlabels]{enumitem}
+\usepackage[table]{xcolor} % load before tikz and hyperref
+\usepackage{array,multirow}
+\usepackage{tikz}
+\usetikzlibrary{babel,cd} % cd for commutative diagrams + babel for a fix
+
+% Bibliography ---------------------------------------------------------------
+\usepackage[
+    backend=biber,
+    style=numeric-comp,
+    sorting=nyt,
+    sortcites=true,
+    maxnames=5,
+    giveninits=true,
+    date=year,
+    useprefix=true,
+    backref=true
+]{biblatex}
+
+% bibitem alternative for biblatex, writes to a file
+\begin{filecontents*}[overwrite,nowarn]{bibliography.bib}
+    @Article{ft15-a,
+        author       = {Fel'shtyn, Alexander and Troitsky, Evgenij},
+        date         = {2015-06},
+        journaltitle = {J. Group Theory},
+        title        = {Aspects of the property $R_\infty$},
+        doi          = {10/grvp2n},
+        number       = {6},
+        pages        = {1021--1034},
+        volume       = {18}
+    }
+    @Online{templ,
+        author = {Tertooy, Sam},
+        title  = {Template},
+        date   = {2026},
+        url    = {http://github.com/stertooy/template},
+    }
+\end{filecontents*}
+
+% bibliography formatting
+\AtBeginBibliography{\setlength{\emergencystretch}{1em}} % prevent overfull boxes
+\DeclareFieldFormat{eid}{no.~#1}
+\ExecuteBibliographyOptions[unpublished]{doi=false} % avoid DOI on preprints
+\ExecuteBibliographyOptions{isbn=false} % no ISBN numbers
+
+% load the bibliography file
+\addbibresource{bibliography.bib}
+
+% Hyperlinks -----------------------------------------------------------------
+\usepackage{xurl} % after biblatex, before hyperref
+\usepackage[pdflang=en-GB,colorlinks=true]{hyperref}
+\hypersetup{
+    citecolor=green!70!black,
+    linkcolor=red!80!black,
+    urlcolor=blue!90!black
+}
+
+% Algorithms -----------------------------------------------------------------
+\usepackage{algorithm}
+\usepackage[noEnd=true,indLines=false]{algpseudocodex}
+
+% Cross-references -----------------------------------------------------------
+\usepackage{zref-clever} % cref but more modern
+\zcsetup{cap,nameinlink=false}
+\usepackage{keytheorems} % much more functionality than amsthm
+
+% Miscellaneous --------------------------------------------------------------
+\usepackage{orcidlink}
+
+% Draft annotations ----------------------------------------------------------
+\usepackage[obeyFinal]{todonotes}
+\usepackage[notcite,notref]{showkeys}
+\overfullrule=5mm % helps with detecting overfull boxes 
+
+% Math environments ----------------------------------------------------------
+\numberwithin{equation}{section}
+
+\newkeytheorem{theorem}[parent=section,style=plain]
+\newkeytheorem{lemma}[sibling=theorem,style=plain]
+\newkeytheorem{proposition}[sibling=theorem,style=plain]
+\newkeytheorem{corollary}[sibling=theorem,style=plain]
+\newkeytheorem{conjecture}[sibling=theorem,style=plain,
+    refname={conjecture,conjectures},Refname={Conjecture,Conjectures}]
+
+\newkeytheorem{definition}[sibling=theorem,style=definition]
+\newkeytheorem{example}[sibling=theorem,style=definition]
+\newkeytheorem{exercise}[sibling=theorem,style=definition]
+\newkeytheorem{property}[sibling=theorem,style=definition,
+    refname={property,properties},Refname={Property,Properties}]
+\newkeytheorem{question}[sibling=theorem,style=definition,
+    refname={question,questions},Refname={Question,Questions}]
+\newkeytheorem{problem}[sibling=theorem,style=definition,
+    refname={problem,problems},Refname={Problem,Problems}]
+
+\newkeytheorem{remark}[sibling=theorem,style=remark]
+\newkeytheorem{note}[sibling=theorem,style=remark]
+\newkeytheorem{notation}[sibling=theorem,style=remark,
+    refname={notation,notations},Refname={Notation,Notations}]
+
+% Math notation --------------------------------------------------------------
+
+% Number systems
+\newcommand*{\NN}{\mathbb{N}}
+\newcommand*{\ZZ}{\mathbb{Z}}
+\newcommand*{\QQ}{\mathbb{Q}}
+\newcommand*{\RR}{\mathbb{R}}
+\newcommand*{\CC}{\mathbb{C}}
+\newcommand*{\FF}{\mathbb{F}}
+
+% Homomorphisms
+\DeclareMathOperator{\id}{id} % identity map
+\DeclareMathOperator{\im}{im} % image
+\DeclareMathOperator{\coker}{coker} % cokernel
+\DeclareMathOperator{\Hom}{Hom} % homomorphisms
+\DeclareMathOperator{\End}{End} % endomorphisms
+\DeclareMathOperator{\Aut}{Aut} % automorphism group
+\DeclareMathOperator{\Inn}{Inn} % inner automorphism group
+\DeclareMathOperator{\Out}{Out} % outer automorphism group
+\DeclareMathOperator{\Aff}{Aff} % affine group
+\DeclareMathOperator{\Hol}{Hol} % holomorph
+\DeclareMathOperator{\Stab}{Stab} % stabiliser
+\newcommand*{\restr}[2]{\left.\kern-\nulldelimiterspace #1\right\rvert_{#2}} % restriction
+\newcommand*{\bvarphi}{{\bar{\varphi}}}
+\newcommand*{\bpsi}{{\bar{\psi}}}
+\newcommand*{\tvarphi}{{\tilde{\varphi}}}
+\newcommand*{\tpsi}{{\tilde{\psi}}}
+
+% Linear algebra, matrix groups
+\DeclareMathOperator{\tr}{tr} % trace
+\DeclareMathOperator{\GL}{GL} % general linear group
+\DeclareMathOperator{\SL}{SL} % special linear group
+\DeclareMathOperator{\PGL}{PGL} % projective linear group
+\DeclareMathOperator{\PSL}{PSL} % projective special linear group
+\DeclareMathOperator{\UT}{UT} % upper triangular matrices
+
+% Groups, subgroups, quotients
+\DeclareMathOperator{\Fitt}{Fitt} % Fitting subgroup
+\newcommand*{\fisub}{\leq_{f}} % finite index subgroup
+\newcommand*{\normalsub}{\trianglelefteq} % normal subgroup
+\newcommand*{\finormalsub}{\trianglelefteq_{f}} % finite index normal subgroup
+\newcommand*{\ab}[1]{{#1}^{\mathrm{ab}}} % abelianisation
+\newcommand*{\ind}[2]{[#1\mathbin{:}#2]} % index
+
+% Twisted conjugacy
+\DeclareMathOperator{\Fix}{Fix} % fixed point group
+\DeclareMathOperator{\Coin}{Coin} % coincidence group
+\newcommand*{\R}{\mathcal{R}} % set of twisted conjugacy classes
+\DeclareMathOperator{\Spec}{Spec} % Reidemeister spectrum
+\newcommand{\SpecR}[1]{\Spec_R(#1)}
+\DeclareMathOperator{\ESpec}{ESpec} % extended Reidemeister spectrum
+\newcommand{\ESpecR}[1]{\ESpec_R(#1)}
+\newcommand{\Rinf}{\(R_\infty\)\xspace} % R-infinity property
+
+% Miscellaneous
+\newcommand*{\set}[2]{\{\,#1 \mid #2\,\}} % set { ... | ... }
+\newcommand*{\card}[1]{\left\lvert #1 \right\rvert} % cardinality
+\newcommand*{\abs}[1]{\left\lvert #1 \right\rvert} % absolute value, modulus
+\DeclareMathOperator{\lcm}{lcm} % least common multiple
+
+% Front matter ---------------------------------------------------------------
+\title[Article template]{Template: a mathematics article about twisted conjugacy and Reidemeister numbers}
+\author[S. Tertooy]{Sam Tertooy\ \orcidlink{0000-0002-5750-9153}}
+\address{KU Leuven, Kulak Kortrijk Campus\\
+    E.~Sabbelaan 53\\
+    8500 Kortrijk\\
+    Belgium}
+\email{\href{mailto:sam.tertooy@kuleuven.be}{sam.tertooy@kuleuven.be}}
+\urladdr{\url{https://stertooy.github.io}}
+\date{\today}
+\subjclass[2020]{Primary 20E45; Secondary 20F19}
+\keywords{Twisted conjugacy, Reidemeister number}
+
+\begin{document}
+
+\begin{abstract}
+    The twisted conjugacy classes of an endomorphism of an abelian group
+    coincide with the cosets of a particular subgroup. For a finite abelian
+    group, we show that the number of classes equals the number of fixed
+    points of the endomorphism. We also do some other stuff.
+\end{abstract}
+
+\maketitle
+
+% banner for self-archiving purposes
+{\centering
+    This is an Accepted Manuscript of an article published by Publisher in
+    Journal on Date, available online:
+    \href{https://doi.org/DOI}{https://doi.org/DOI}.
+\par}
+
+\section{Introduction}
+In an abelian group, each element forms its own conjugacy class. This is
+different for twisted conjugacy: a single \(\varphi\)-twisted conjugacy class
+can contain multiple elements. The number of twisted conjugacy classes
+is called the \emph{Reidemeister number} and is denoted by \(R(\varphi)\).
+
+\getkeytheorem{main-result}
+We prove \zcref{thm:main} in \zcref{sec:proof} using \zcref{lem:aux,prop:step}.
+In the two \zcref[nocap,noref]{sec:cyclic,sec:moretwisted} following the
+proof, we use this result to determine when reduction modulo \(n\) keeps the
+even and odd classes distinct. In \zcref[cap]{sec:further} we consider groups
+with the \Rinf-property.
+
+\section{Proof of the main result}
+\label{sec:proof}
+This is all very trivial, but to humour the reader we will write this out in
+unnecessary detail.
+
+\begin{definition}
+    \label{def:sample}
+    Let \(G\) be a group and let \(\varphi \in \End(G)\). Two elements
+    \(x,y \in G\) are \emph{\(\varphi\)-twisted conjugate} if
+    \(x = g y \varphi(g)^{-1}\) for    some \(g \in G\). We write \([x]_\varphi\)
+    for the twisted conjugacy class of \(x\) and \(\R[\varphi]\) for the set of
+    all \(\varphi\)-twisted conjugacy classes.
+\end{definition}
+
+\begin{lemma}
+    \label{lem:aux}
+    Let \(A\) be an abelian group (written additively) and let
+    \(\varphi \in \End(A)\). Then \([x]_\varphi = x + \im(1 - \varphi)\) for
+    every \(x \in A\).
+\end{lemma}
+
+\begin{proof}
+    In additive notation, the relation from \zcref{def:sample} becomes
+    \(x = y + g - \varphi(g)\). Thus \(x\) and \(y\) belong to the same class
+    if and only if \(x - y \in \im(1 - \varphi)\).
+\end{proof}
+
+\begin{proposition}
+    \label{prop:step}
+    Let \(A\) be a finite abelian group and let \(\psi \in \End(A)\). The image
+    \(\im(\psi)\) has index \(\card{\ker(\psi)}\) in \(A\).
+\end{proposition}
+
+\begin{proof}
+    This is just the First Isomorphism Theorem.
+\end{proof}
+
+\begin{theorem}[store=main-result]
+    \label{thm:main}
+    Let \(A\) be a finite abelian group and let \(\varphi \in \End(A)\). Then
+    the Reidemeister number \(R(\varphi)\) equals the number of fixed points
+    of \(\varphi\).
+\end{theorem}
+
+\begin{proof}
+    By \zcref{lem:aux}, \(R(\varphi) = \ind{A}{\im(1 - \varphi)}\). Apply
+    \zcref{prop:step} to \(\psi = 1 - \varphi\) and note that
+    \(\ker(1 - \varphi) = \Fix(\varphi)\).
+\end{proof}
+
+\begin{corollary}
+    \label{cor:consequence}
+    An endomorphism of a finite abelian group has a single twisted conjugacy
+    class if and only if it is fixed-point-free, i.e.\@ its only fixed point is
+    the identity \(0\).
+\end{corollary}
+
+\begin{example}
+    \label{ex:inversion}
+    The inversion endomorphism \(x \mapsto -x\) on \(\ZZ_5\) fixes only \(0\),
+    since \(2x = 0\) implies \(x = 0\) in this group. By \zcref{cor:consequence},
+    all five elements lie in a single twisted conjugacy class.
+\end{example}
+
+\begin{remark}
+    \zcref[cap]{cor:consequence} does not hold for infinite abelian groups, in
+    general\todo{We only show that one direction does not hold. What about the other direction?}.
+    The inversion endomorphism \(\varphi(x) = -x\) on \(\ZZ\) fixes only \(0\).
+    But two elements \(x\) and \(y\) are \(\varphi\)-twisted conjugate if and
+    only if there exists some \(z \in \ZZ\) such that
+    \[
+        x = z + y - \varphi(z) = z + y + z = y + 2z \iff x - y = 2z.
+    \]
+    Thus, we have that \(R(\varphi) = 2\), and the two classes coincide with
+    the even and the odd integers.
+\end{remark}
+
+\section{Twisted conjugacy in a cyclic group}
+\label{sec:cyclic}
+
+Let \(G \coloneq \ZZ_n\) with \(n \geq 1\), and let \(\varphi \in \End(G)\) be
+given by \(\varphi(x) = ax\) for some integer \(a\). Set
+\(d \coloneq \gcd(n, 1 - a)\). We can determine the Reidemeister number from
+either side of \zcref{thm:main}.
+\begin{enumerate}[label=(\roman*)]
+    \item Set \(H \coloneq \im(1 - \varphi)= (1 - a)G = dG\). By \zcref{lem:aux},
+    the classes are the cosets of \(H\). Thus, two residues are twisted
+    conjugate if and only if they coincide modulo \(d\).
+    \item\label{itm:index}
+    A residue \(x\) is fixed exactly when \((1 - a)x = 0\) in \(G\), or
+    equivalently when \(x\) is a multiple of \(n/d\). There are \(d\) such
+    residues, hence \(R(\varphi) = \ind{G}{H} = d\).
+\end{enumerate}
+
+\zcref[cap]{alg:cyclic} computes the index in \zcref[noname]{itm:index} using
+the Euclidean algorithm. In the bottom row of \zcref{tab:cyclic}, multiplication
+by \(5\) is just inversion. The fixed points are \(0\) and \(3\), and the two
+twisted conjugacy classes are the even and odd residues.
+
+\begin{algorithm}[htbp]
+  \caption{Reidemeister number of multiplication by \(a\) on \(\ZZ_n\)}
+  \label{alg:cyclic}
+  \begin{algorithmic}[1]
+    \Require Integers \(n \geq 1\) and \(a\).
+    \State \((r, s) \gets (n, \abs{1-a})\)
+    \While{\(s \neq 0\)}
+      \State \((r, s) \gets (s, r \bmod s)\)
+    \EndWhile
+    \State \Return \(r\)
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Twisted conjugacy classes for \(G = \ZZ_6\) and \(\varphi(x)=ax\).}
+  \label{tab:cyclic}
+  \begin{tabular}{c|cc}
+    \(a\) & \(\im(1-\varphi)\) & \(R(\varphi)\) \\
+    \hline
+    \(1\) & \(\{0\}\) & \(6\) \\
+    \(2\) & \(G\)     & \(1\) \\
+    \(5\) & \(2G\)    & \(2\) \\
+  \end{tabular}
+\end{table}
+
+\section{Twisted conjugacy in a quotient}
+\label{sec:moretwisted}
+
+We briefly look at a more general situation. Let \(N \normalsub G\) and suppose
+that \(\varphi \in \End(G)\) satisfies \(\varphi(N) \leq N\). Denote by \(i\)
+the inclusion of \(N\) in \(G\), by \(p\) the projection onto \(G/N\), and by
+\(\bvarphi\) the induced endomorphism on \(G/N\). This induces the exact
+sequence from \zcref{fig:longexactseq}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzcd}[column sep=large]
+        1 \arrow[r] & \Fix(\restr{\varphi}{N}) \arrow[r,"i"]
+                    & \Fix(\varphi) \arrow[r,"p"]
+                    & \Fix(\bvarphi) \arrow[out=0, in=180,out looseness=2.3,in looseness=2.5,overlay,dll,swap,"\delta"]
+                    & \\
+                    & \R[\restr{\varphi}{N}] \arrow[r,"\hat{\imath}"]
+                    & \R[\varphi] \arrow[r,"\hat{p}"] 
+                    & \R[\bvarphi] \arrow[r]
+                    & 1
+    \end{tikzcd}
+    \caption{Long exact sequence of pointed sets.}
+    \label{fig:longexactseq}
+\end{figure}
+
+\section{Automorphisms with infinitely many classes}
+\label{sec:further}
+
+For the identity on \(\ZZ\), the quotient \(\ZZ_n\) has \(n\) twisted conjugacy
+classes. The surjection \(\hat{p}\) in \zcref{fig:longexactseq} therefore gives
+\(R(\id) \geq n\) for every \(n\). But if \(\varphi\) is the inversion map, then
+\(R(\varphi) = 2\).
+
+\begin{property}
+    \label{prp:sample}
+    A group \(G\) has the \emph{\Rinf-property} if every automorphism of \(G\)
+    has infinite Reidemeister number.
+\end{property}
+
+\begin{question}
+    \label{que:sample}
+    Which finitely generated abelian groups satisfy \zcref{prp:sample}?
+\end{question}
+
+\begin{problem}
+    Let \(A\) be an abelian group with \(d\) generators. Use \zcref{lem:aux} to
+    show that the inversion endomorphism has finitely many twisted conjugacy
+    classes, and bound this number in terms of \(d\).
+\end{problem}
+
+The classes are the cosets of the subgroup \(2A\). Every twisted conjugacy
+class has a representative which is the sum of a subset of the \(d\) generators.
+Therefore, there are at most \(2^d\) classes. In particular a finitely generated
+abelian group never has the \Rinf-property, answering \zcref{que:sample}.
+Extending this question to a much larger family of groups, we get
+\zcref{conj:fgrfdichotomy}, proposed by Fel'shtyn and Troitsky.
+
+\begin{conjecture}[manual-num=R,note={\cite[p.~1030]{ft15-a}}]
+    \label{conj:fgrfdichotomy}
+    If a finitely generated, residually finite group does not have the
+    \Rinf-property, then it must be virtually soluble.
+\end{conjecture}
+
+\section{Before submitting}
+Before submitting, make the following changes:
+\begin{itemize}
+    \item Add the document class option `\texttt{final}' to hide label keys and to-do notes.
+    \item Disable the \textsf{nag} and \textsf{onlyamsmath} packages (comment them out).
+    \item Disable \verb|\overfullrule| (comment it out).
+    \item Set \texttt{backref=false} in the \textsf{biblatex} options.
+\end{itemize}
+
+\nocite{templ}
+
+\printbibliography
+
+\end{document}

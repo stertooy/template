@@ -13,25 +13,20 @@
 .*.lb
 
 ## Intermediate documents:
+*.pdf
 *.dvi
 *.xdv
 *-converted-to.*
-# these rules might exclude image files for figures etc.
-# *.ps
-# *.eps
-# *.pdf
+*.ps
+*.eps
 
-## Generated if empty string is given at "Please type another file name for output:"
-.pdf
-
-## Bibliography auxiliary files (bibtex/biblatex/biber):
+## Bibliography files:
+*.bib
 *.bbl
 *.bbl-SAVE-ERROR
 *.bcf
 *.bcf-SAVE-ERROR
 *.blg
-*-blx.aux
-*-blx.bib
 *.run.xml
 
 ## Build tool auxiliary files:
@@ -130,9 +125,7 @@ acs-*.bib
 *.slg
 *.slo
 *.sls
-
-# uncomment this for glossaries-extra (will ignore makeindex's style files!)
-# *.ist
+*.ist
 
 # gnuplot
 *.gnuplot
@@ -162,8 +155,7 @@ acs-*.bib
 
 # knitr
 *-concordance.tex
-# TODO Uncomment the next line if you use knitr and want to ignore its generated tikz files
-# *.tikz
+*.tikz
 *-tikzDictionary
 
 # latexindent will create succesive backup files by default
@@ -328,8 +320,3 @@ auto/*
 
 # xwatermark package
 *.xwm
-
-# REVTeX puts footnotes in the bibliography by default, unless the nofootinbib
-# option is specified. Footnotes are the stored in a file with suffix Notes.bib.
-# Uncomment the next line to have this generated file ignored.
-#*Notes.bib

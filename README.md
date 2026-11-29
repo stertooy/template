@@ -1,2 +1,3 @@
 # Template
-LaTeX template for mathematics papers
+
+My personal LaTeX template for writing papers.

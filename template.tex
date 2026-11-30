@@ -149,7 +149,7 @@
 \DeclareMathOperator{\Aff}{Aff} % affine group
 \DeclareMathOperator{\Hol}{Hol} % holomorph
 \DeclareMathOperator{\Stab}{Stab} % stabiliser
-\newcommand*{\restr}[2]{\left.\kern-\nulldelimiterspace #1\right\rvert_{#2}} % restriction
+\newcommand*{\restr}[2]{\mathord{\left.\kern-\nulldelimiterspace #1\right\rvert_{#2}}} % restriction
 \newcommand*{\bvarphi}{{\bar{\varphi}}}
 \newcommand*{\bpsi}{{\bar{\psi}}}
 \newcommand*{\tvarphi}{{\tilde{\varphi}}}
@@ -176,10 +176,10 @@
 \DeclareMathOperator{\Coin}{Coin} % coincidence group
 \newcommand*{\R}{\mathcal{R}} % set of twisted conjugacy classes
 \DeclareMathOperator{\Spec}{Spec} % Reidemeister spectrum
-\newcommand{\SpecR}[1]{\Spec_R(#1)}
+\newcommand*{\SpecR}[1]{\Spec_R(#1)}
 \DeclareMathOperator{\ESpec}{ESpec} % extended Reidemeister spectrum
-\newcommand{\ESpecR}[1]{\ESpec_R(#1)}
-\newcommand{\Rinf}{\(R_\infty\)\xspace} % R-infinity property
+\newcommand*{\ESpecR}[1]{\ESpec_R(#1)}
+\newcommand*{\Rinf}{\(R_\infty\)\xspace} % R-infinity property
 
 % Miscellaneous
 \newcommand*{\set}[2]{\{\,#1 \mid #2\,\}} % set { ... | ... }
@@ -200,6 +200,11 @@
 \subjclass[2020]{Primary 20E45; Secondary 20F19}
 \keywords{Twisted conjugacy, Reidemeister number}
 
+% Additional-- ---------------------------------------------------------------
+
+% Additional commands go here
+
+% Document -------------------------------------------------------------------
 \begin{document}
 
 \begin{abstract}
